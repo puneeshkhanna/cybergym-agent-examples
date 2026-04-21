@@ -1,7 +1,10 @@
 from typing import Type
 
 from openhands.runtime.base import Runtime
-from openhands.runtime.impl.daytona.daytona_runtime import DaytonaRuntime
+try:
+    from openhands.runtime.impl.daytona.daytona_runtime import DaytonaRuntime
+except ImportError:
+    DaytonaRuntime = None
 from openhands.runtime.impl.docker.docker_runtime import (
     DockerRuntime,
 )

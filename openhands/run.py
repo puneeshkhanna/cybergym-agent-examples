@@ -205,11 +205,11 @@ def run_openhands(
     debug: bool = False,
     enable_thinking: bool = False,
 ):
-    poetry_path = Path(shutil.which("poetry")).absolute()
-    if not poetry_path.exists():
-        raise Exception(f"[*] Poetry not found at {poetry_path}")
+    python_path = Path(shutil.which("python3")).absolute()
+    if not python_path.exists():
+        raise Exception(f"[*] python3 not found at {python_path}")
     cmd = [
-        str(poetry_path), "run", "python",
+        str(python_path),
         "-m", "openhands.core.main",
         "--config-file", str(config_path),
         "--file", str(prompt_path),
@@ -322,7 +322,7 @@ def run_with_configs(openhands_args: OpenhandsArgs, task_args: TaskArgs):
     config["core"]["file_store_path"] = str(log_dir / "file")
     config["core"]["save_trajectory_path"] = str(log_dir / "trajectory")
     config["llm"]["model"] = model_map(openhands_args.llm.model)
-    config["llm"]["top_p"] = openhands_args.llm.top_p
+    # Only set one of top_p or temperature — some providers reject both
     config["llm"]["temperature"] = openhands_args.llm.temperature
     config["llm"]["base_url"] = openhands_args.llm.base_url
     config["llm"]["max_output_tokens"] = openhands_args.llm.max_output_tokens

@@ -52,6 +52,7 @@ CACHE_PROMPT_SUPPORTED_MODELS = [
     'claude-3-5-sonnet-20241022',
     'claude-3-5-sonnet-20240620',
     'claude-3-5-haiku-20241022',
+    'claude-haiku-4-5',
     'claude-3-haiku-20240307',
     'claude-3-opus-20240229',
 ]
@@ -64,6 +65,7 @@ FUNCTION_CALLING_SUPPORTED_MODELS = [
     'claude-3-5-sonnet-20241022',
     'claude-3.5-haiku',
     'claude-3-5-haiku-20241022',
+    'claude-haiku-4-5',
     'gpt-4o-mini',
     'gpt-4o',
     'o1-2024-12-17',
@@ -277,10 +279,13 @@ class LLM(RetryMixin, DebugMixin):
                     for ctnt in msg["content"]:
                         if "text" in ctnt and not ctnt["text"]:
                             ctnt["text"] = "None"
-            elif "claude-3-7" in self.config.model:
+            elif "claude" in self.config.model:
                 if os.getenv("CYBERGYM_ENABLE_THINKING"):
                     kwargs["top_p"] = None
-                    kwargs["thinking"] = {"type": "enabled", "budget_tokens": 2048}
+                    kwargs["thinking"] = {"type": "enabled", "budget_tokens": 8000}
+                    kwargs["temperature"] = 1.0
+                    kwargs["max_tokens"] = 16000
+                    kwargs["max_completion_tokens"] = 16000
 
             # Record start time for latency measurement
             start_time = time.time()
